@@ -1,0 +1,58 @@
+[
+  {
+    "Model":"Stacking",
+    "Training_CV_PR_AUC":0.5583479939,
+    "Validation_PR_AUC":0.5478640067,
+    "CV_Validation_Gap":0.0104839871,
+    "Complexity":"Very High",
+    "Interpretability":"Low"
+  },
+  {
+    "Model":"Gradient Boosting",
+    "Training_CV_PR_AUC":0.5570204307,
+    "Validation_PR_AUC":0.5461547266,
+    "CV_Validation_Gap":0.0108657041,
+    "Complexity":"Medium\u2013High",
+    "Interpretability":"Low\u2013Medium"
+  },
+  {
+    "Model":"Tuned Random Forest",
+    "Training_CV_PR_AUC":0.5542721801,
+    "Validation_PR_AUC":0.547519317,
+    "CV_Validation_Gap":0.0067528631,
+    "Complexity":"High",
+    "Interpretability":"Low\u2013Medium"
+  },
+  {
+    "Model":"Soft Voting",
+    "Training_CV_PR_AUC":0.5527476982,
+    "Validation_PR_AUC":0.5438793754,
+    "CV_Validation_Gap":0.0088683227,
+    "Complexity":"High",
+    "Interpretability":"Low"
+  },
+  {
+    "Model":"AdaBoost",
+    "Training_CV_PR_AUC":0.5421957814,
+    "Validation_PR_AUC":0.5303263057,
+    "CV_Validation_Gap":0.0118694756,
+    "Complexity":"Medium",
+    "Interpretability":"Low\u2013Medium"
+  },
+  {
+    "Model":"Random Forest",
+    "Training_CV_PR_AUC":0.5013459786,
+    "Validation_PR_AUC":0.4886882818,
+    "CV_Validation_Gap":0.0126576968,
+    "Complexity":"High",
+    "Interpretability":"Low\u2013Medium"
+  },
+  {
+    "Model":"Extra Trees",
+    "Training_CV_PR_AUC":0.4694935552,
+    "Validation_PR_AUC":0.453719929,
+    "CV_Validation_Gap":0.0157736262,
+    "Complexity":"High",
+    "Interpretability":"Low"
+  }
+]

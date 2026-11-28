@@ -1,0 +1,51 @@
+[
+  {
+    "model":"Gradient Boosting",
+    "F1_CV_mean":0.4793629459,
+    "F1_CV_std":0.020047056,
+    "ROC_AUC_CV_mean":0.7777547972,
+    "PR_AUC_CV_mean":0.5570204307
+  },
+  {
+    "model":"Logistic Regression",
+    "F1_CV_mean":0.535087589,
+    "F1_CV_std":0.0070242333,
+    "ROC_AUC_CV_mean":0.7702166852,
+    "PR_AUC_CV_mean":0.545975847
+  },
+  {
+    "model":"AdaBoost",
+    "F1_CV_mean":0.4739048811,
+    "F1_CV_std":0.0240845212,
+    "ROC_AUC_CV_mean":0.7723582329,
+    "PR_AUC_CV_mean":0.5421957814
+  },
+  {
+    "model":"Random Forest",
+    "F1_CV_mean":0.4637975861,
+    "F1_CV_std":0.0070174446,
+    "ROC_AUC_CV_mean":0.7454416748,
+    "PR_AUC_CV_mean":0.5013459786
+  },
+  {
+    "model":"Decision Tree",
+    "F1_CV_mean":0.5088635984,
+    "F1_CV_std":0.0087313404,
+    "ROC_AUC_CV_mean":0.7418217141,
+    "PR_AUC_CV_mean":0.4998646449
+  },
+  {
+    "model":"SVM",
+    "F1_CV_mean":0.5180653175,
+    "F1_CV_std":0.0199115043,
+    "ROC_AUC_CV_mean":0.7525483448,
+    "PR_AUC_CV_mean":0.4959968738
+  },
+  {
+    "model":"KNN",
+    "F1_CV_mean":0.458389154,
+    "F1_CV_std":0.0066078837,
+    "ROC_AUC_CV_mean":0.7468009785,
+    "PR_AUC_CV_mean":0.494941399
+  }
+]
