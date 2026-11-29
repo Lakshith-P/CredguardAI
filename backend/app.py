@@ -61,6 +61,8 @@ def db():
     con.execute("""CREATE TABLE IF NOT EXISTS assessments(
       id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT, probability REAL, prediction INTEGER,
       model_name TEXT, input_json TEXT, review_status TEXT DEFAULT 'Pending')""")
+    try: con.execute("ALTER TABLE assessments ADD COLUMN review_notes TEXT DEFAULT ''")
+    except sqlite3.OperationalError: pass
     con.commit()
     return con
 
@@ -195,7 +197,9 @@ def predict_batch(payload: list[CustomerFeatures]):
     frame=pd.DataFrame([p.model_dump() for p in payload]); pred,proba=predict_frame(frame)
     out=[]
     for i,(p,pr) in enumerate(zip(pred,proba)):
-        item={"row":i+1,"prediction":int(p),"default_probability":float(pr),
+        inp=payload[i].model_dump()
+        aid=save_assessment(int(p),float(pr),inp)
+        item={"row":i+1,"assessment_id":aid,"prediction":int(p),"default_probability":float(pr),
               "risk_band":"High" if pr>=.5 else "Watch" if pr>=.25 else "Lower"}
         out.append(item)
     return {"count":len(out),"results":out,"disclaimer":"Historical academic model output; review each record. Not for lending decisions."}
@@ -228,6 +232,21 @@ def assessments(limit:int=20):
     with db() as con:
         rows=con.execute("SELECT id,created_at,probability,prediction,model_name,review_status FROM assessments ORDER BY id DESC LIMIT ?",(limit,)).fetchall()
     return {"items":[{"id":r[0],"created_at":r[1],"default_probability":r[2],"prediction":r[3],"model":r[4],"review_status":r[5]} for r in rows]}
+@app.get("/assessments/{assessment_id:int}")
+def get_assessment(assessment_id:int):
+    with db() as con:
+        row=con.execute("SELECT id,created_at,probability,prediction,model_name,input_json,review_status,COALESCE(review_notes,'') FROM assessments WHERE id=?",(assessment_id,)).fetchone()
+    if not row: raise HTTPException(404,"Customer assessment not found. Check the customer reference ID.")
+    prob=float(row[2] or 0)
+    return {"id":row[0],"created_at":row[1],"default_probability":prob,"prediction":row[3],"model_name":row[4],"features":json.loads(row[5] or "{}"),"review_status":row[6],"review_notes":row[7],"risk_band":"High" if prob>=.5 else "Watch" if prob>=.25 else "Lower"}
+
+@app.patch("/assessments/{assessment_id:int}/notes")
+def save_review_notes(assessment_id:int, notes:str=""):
+    with db() as con:
+        cur=con.execute("UPDATE assessments SET review_notes=? WHERE id=?",(notes[:4000],assessment_id))
+        if cur.rowcount==0: raise HTTPException(404,"Assessment not found.")
+    return {"id":assessment_id,"saved":True}
+
 @app.get("/assessments/export")
 def export_assessments():
     with db() as con:
@@ -240,7 +259,7 @@ def export_assessments():
     return StreamingResponse(iter([output.getvalue()]), media_type="text/csv",
                              headers={"Content-Disposition": "attachment; filename=credguard_assessment_audit.csv"})
 
-@app.patch("/assessments/{assessment_id}/review")
+@app.patch("/assessments/{assessment_id:int}/review")
 def review_assessment(assessment_id:int, status:str= "Reviewed"):
     if status not in ["Pending","Reviewed","Escalated","Closed"]: raise HTTPException(400,"Invalid review status.")
     with db() as con:

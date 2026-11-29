@@ -205,3 +205,32 @@ Source code, notebook structure, API routes, React pages, traceability, document
 ## Responsible use
 
 This project is for coursework and demonstration only. No current Indian credit bureau, KYC, banking or regulatory source is integrated. There is no formal fairness certification, external validation, probability calibration certification, production authentication or drift monitoring. Subgroup metrics are exploratory diagnostics, not a fairness audit. Human review is mandatory; do not use outputs to make decisions affecting real people.
+
+## Customer profile and review workflow (enhanced build)
+
+- **Assess Customer:** Look up an existing customer using the assessment reference ID. The profile shows the saved input attributes, estimated default probability, six-period bill/payment history, repayment status codes and a sensitivity view. The 23-field manual form remains available as an optional fallback.
+- **Batch Studio:** Each uploaded row is saved as an assessment record and receives a unique assessment ID. Results are grouped by High / Watch / Lower risk and can be opened as individual customer profiles.
+- **Review Queue:** Filter the audit list by review status or customer ID, update review status, and open any record to inspect its profile.
+- **Important data boundary:** Bill minus payment is shown as a simple historical difference, not a verified outstanding balance. No live bank, bureau, KYC or payment account is connected.
+
+## Vercel + backend deployment
+
+Vercel hosts the React frontend only. It does not automatically host this FastAPI service, the trained `.joblib` model, or the audit database. Deploy the backend separately (for example, as a Render Web Service), place the trained model and dataset where the backend can read them, and configure the backend's allowed CORS origins for the Vercel domain. In Vercel set `VITE_API_URL` to the deployed backend base URL, then redeploy the frontend. The current SQLite audit store is local-file persistence; for durable multi-instance production use, move audit storage to a managed database and add authentication and access control before using real customer information.
+
+## Enhanced build verification
+
+The enhanced backend was syntax-checked, its existing backend test suite passed (4 tests), the submission verifier passed (14/14 checks), and a direct API-function smoke test confirmed that batch rows are persisted and can be retrieved by their generated assessment IDs. The frontend production build was not run in this environment because dependency installation did not complete; run `npm install` followed by `npm run build` in `frontend/` before deployment.
+
+## Customer workflow refinements in this build
+
+- Customer profile now includes six-period bill totals, payment totals, delayed-period count, a bill-to-payment coverage indicator, bill/payment charts, repayment ledger, sensitivity probes, and saved reviewer notes.
+- Batch output is ordered by risk severity (High, Watch, Lower) and then probability within each band. Risk tabs remain available, and every persisted assessment row opens its own profile.
+- Overview chart cards expose drill-down tables for repayment outcomes, age cohorts, repayment periods and credit-limit segments.
+- Review notes use the existing `/assessments/{id}/notes` API and are stored with the local audit record.
+- Sidebar environment wording describes the configured runtime/API rather than claiming data is permanently local. When deployed, the frontend talks to the backend URL configured through `VITE_API_URL`.
+
+## Verification for this revision
+
+- Backend API contract tests: 4 passed.
+- Static CA4 submission verifier: 14/14 passed; notebook code cells parse.
+- Frontend production build: not verified here. `npm install` did not complete within the available execution window, so run `npm install` and `npm run build` from `frontend/` before deployment. Do not treat this package as a production-certified credit system.
