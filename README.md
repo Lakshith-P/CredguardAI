@@ -1,236 +1,548 @@
-# CredGuard AI — CA4 End-to-End ML Project
+# CredGuard AI
+### Explainable Machine Learning-Based Credit Default Risk Prediction & Review System
 
-**Course:** CSE305 Machine Learning Fundamentals · CA4 · 30 marks  
-**Project:** Explainable Machine Learning-Based Credit Default Risk Prediction and Review System
+<p align="center">
+  <strong>An end-to-end machine learning application for credit-risk analysis, batch prediction, customer profiling, and human-in-the-loop review.</strong>
+</p>
 
-CredGuard AI demonstrates the complete ML lifecycle required by the CA4 brief: data collection and understanding, data quality, EDA, preprocessing, feature engineering and selection, baseline and multiple classifiers, cross-validation, hyperparameter tuning, ensembles, diversity, explainability, error analysis, final model persistence, FastAPI inference, React UI, integration, deployment preparation and real-world interpretation.
+<p align="center">
+  <a href="https://credguard-ai-sigma.vercel.app/">Live Application</a> ·
+  <a href="https://credguard-ai-backend.onrender.com/docs">API Documentation</a> ·
+  <a href="https://github.com/Lakshith-P/CredguardAI">Source Code</a>
+</p>
 
-> **Academic prototype only.** The supplied UCI dataset represents Taiwanese credit-card clients in 2005. It is not representative of current Indian borrowers and must not be used for automated credit approval/rejection, pricing or production lending decisions.
+<p align="center">
+  <img src="https://img.shields.io/badge/Frontend-React%20%2B%20Vite-61DAFB?logo=react&logoColor=black" />
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Machine%20Learning-Scikit--learn-F7931E?logo=scikitlearn&logoColor=white" />
+  <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white" />
+  <img src="https://img.shields.io/badge/Deployment-Vercel%20%7C%20Render-000000?logo=vercel" />
+</p>
 
-## Product modules
+---
 
-| Module | Functionality |
+## 1. Project Overview
+
+**CredGuard AI** is an end-to-end, explainable machine learning application designed to demonstrate how historical credit-card repayment information can be used to estimate credit default risk.
+
+The platform combines a trained machine learning pipeline, FastAPI backend, and interactive React dashboard into a unified credit-risk intelligence workspace.
+
+It supports individual customer assessments, batch CSV predictions, customer-level profiles, model evaluation, portfolio analytics, and human review workflows.
+
+### Live Application
+
+| Component | Link |
 |---|---|
-| Overview | Data-backed KPI cards, target donut, age cohort chart, repayment trends, credit exposure and insights |
-| Portfolio | Age/credit-limit cohort comparisons, repayment mix and portfolio summaries |
-| Data quality | Notebook-generated row counts, duplicate/invalid target removal, missingness and cleaning decisions |
-| 3D experience | Interactive WebGL product walkthrough, original 6-second MP4 motion study, scroll storytelling and routes into working product modules |
-| Assess customer | Validated 23-feature input form, saved-pipeline probability, prototype risk band and sensitivity probes |
-| Batch studio | CSV upload, up to 500 records, per-row probability and downloadable results |
-| Model lab | Actual validation comparison, cross-validation, ensemble results, tuning evidence, test metrics, ROC/PR curves, confusion matrix, subgroup diagnostics and permutation importance |
-| Review queue | SQLite audit history, review status updates and audit CSV export |
-| Governance | Data lineage, intended-use restrictions, ethical limitations and production-readiness requirements |
+| Web Application | https://credguard-ai-sigma.vercel.app/ |
+| Backend API | https://credguard-ai-backend.onrender.com/ |
+| Swagger API Documentation | https://credguard-ai-backend.onrender.com/docs |
+| GitHub Repository | https://github.com/Lakshith-P/CredguardAI |
 
-All displayed metrics and charts are sourced from the included dataset or notebook-generated artifacts. The application does not invent model results. The 3D experience combines an interactive browser-rendered WebGL scene with an original locally hosted MP4 motion study.
+---
 
-## Architecture
+## 2. Application Preview
 
-See `architecture.png` and `CA4_TRACEABILITY_MATRIX.md`.
+> Add your actual application screenshots to `docs/images/` using the filenames listed below.
+
+### Landing Page
+
+![CredGuard AI Landing Page](docs/images/01-landing-page.png)
+
+### Overview Dashboard
+
+![CredGuard AI Overview Dashboard](docs/images/02-overview-dashboard.png)
+
+### Portfolio Analytics
+
+![Portfolio Analytics](docs/images/03-portfolio-analytics.png)
+
+### Batch Studio
+
+Upload a CSV containing multiple customer records and generate predictions for the complete batch.
+
+![Batch Studio](docs/images/04-batch-studio.png)
+
+### Batch Analytics
+
+Explore customer risk distribution, probability trends, repayment patterns, and other visual summaries.
+
+![Batch Analytics](docs/images/05-batch-analytics.png)
+
+### Customer Profile
+
+Inspect individual assessment details, financial attributes, repayment history, risk probability, and review notes.
+
+![Customer Profile](docs/images/06-customer-profile.png)
+
+### Model Lab
+
+![Model Lab](docs/images/07-model-lab.png)
+
+### Review Queue
+
+![Review Queue](docs/images/08-review-queue.png)
+
+### Governance
+
+![Governance](docs/images/09-governance.png)
+
+---
+
+## 3. Key Features
+
+| Module | Description |
+|---|---|
+| Overview Dashboard | Portfolio KPIs, default distribution, age cohorts, and repayment analytics |
+| Portfolio Analytics | Credit-limit segmentation, repayment patterns, and customer cohort analysis |
+| Data Quality | Dataset quality indicators and preprocessing evidence |
+| Assess Customer | Individual assessment using 23 validated input features |
+| Batch Studio | CSV upload and batch prediction for up to 500 records |
+| Batch Analytics | Risk distribution, interactive charts, and customer-level summaries |
+| Customer Profiles | Saved assessment details, six-period bill/payment history, risk probability, and review notes |
+| Model Lab | Model comparison, validation metrics, ROC/PR analysis, confusion matrix, and feature importance |
+| Review Queue | Assessment history, review status management, and audit export |
+| Governance | Dataset lineage, limitations, intended use, and responsible-use safeguards |
+
+### Machine Learning Capabilities
+
+- Data preprocessing and feature engineering.
+- Multiple classification algorithms.
+- Random Forest and boosting models.
+- Cross-validation and hyperparameter tuning.
+- Voting and stacking ensembles.
+- Model evaluation and comparison.
+- Permutation feature importance.
+- Error analysis and subgroup diagnostics.
+- Complete preprocessing and prediction pipeline persistence.
+
+---
+
+## 4. System Architecture
+
+![CredGuard AI Architecture](architecture.png)
+
+### Architecture Workflow
 
 ```text
-UCI dataset → Jupyter notebook → fitted preprocessing + feature-selection + model pipeline
-                                      ↓
-                         models/model_pipeline.joblib
-                                      ↓
-              FastAPI (validation, prediction, analytics, diagnostics, audit)
-                                      ↓
-       React + Recharts + interactive Three.js/WebGL product workspace and local MP4 motion study
+                  HISTORICAL CREDIT DATASET
+                            |
+                            v
+                 DATA EXPLORATION & CLEANING
+                            |
+                            v
+                  FEATURE ENGINEERING
+                            |
+                            v
+                MODEL TRAINING & EVALUATION
+                            |
+                            v
+                TRAINED MODEL PIPELINE
+                  model_pipeline.joblib
+                            |
+                            v
+                    FASTAPI BACKEND
+                /       |          \
+               /        |           \
+          Prediction  Analytics   Assessment
+               \        |           /
+                \       |          /
+                            |
+                            v
+                  REACT + VITE FRONTEND
+                            |
+             +--------------+--------------+
+             |              |              |
+             v              v              v
+          Dashboard     Batch Studio   Customer Profile
+             |              |              |
+             +--------------+--------------+
+                            |
+                            v
+                    REVIEW WORKFLOW
 ```
 
-The backend loads the serialized pipeline once at startup and does not retrain per request. The notebook and API use the same engineered feature definitions.
+The trained model is loaded when the backend starts. Predictions use the saved pipeline rather than retraining the model for every request.
 
-## Requirements
+---
 
-- Windows 10/11 or Linux/macOS
-- Python 3.12 recommended
-- Node.js 20 LTS or newer
-- VS Code / Jupyter
-- Optional: Docker Desktop with Compose
+## 5. Technology Stack
 
-Scikit-learn is pinned to **1.6.1** to avoid joblib model-persistence incompatibility. Install the dependencies from the project root.
+### Frontend
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Recharts
+- Three.js / React Three Fiber
+- Lucide Icons
 
-## 1. Python environment
+### Backend
+- Python
+- FastAPI
+- Pydantic
+- Pandas
+- NumPy
+- SQLite
+
+### Machine Learning
+- Scikit-learn
+- Random Forest
+- Logistic Regression
+- Decision Trees
+- Support Vector Machines
+- K-Nearest Neighbors
+- AdaBoost
+- Gradient Boosting
+- Voting and Stacking Ensembles
+- Joblib
+
+### Deployment
+- GitHub – Source control
+- Vercel – Frontend hosting
+- Render – Backend hosting
+
+---
+
+## 6. Dataset Information
+
+This project uses the **UCI Default of Credit Card Clients** dataset.
+
+| Property | Description |
+|---|---|
+| Dataset | Default of Credit Card Clients |
+| Source | UCI Machine Learning Repository |
+| Historical geography | Taiwan |
+| Historical period | 2005 |
+| Records | 30,000 |
+| Input features | 23 |
+| Target | Default payment next month |
+
+The dataset includes:
+
+- Credit limit
+- Demographic codes
+- Age
+- Monthly repayment status
+- Monthly bill statements
+- Monthly payment amounts
+
+The model uses the 23 input features and engineered repayment indicators.
+
+---
+
+## 7. Model Development Workflow
+
+The Jupyter notebook implements the complete machine learning workflow:
+
+1. Dataset loading and understanding.
+2. Exploratory data analysis.
+3. Data quality assessment.
+4. Missing-value and duplicate handling.
+5. Feature engineering.
+6. Feature selection.
+7. Train, validation, and test partitioning.
+8. Baseline model development.
+9. Classification algorithm comparison.
+10. Cross-validation.
+11. Hyperparameter optimization.
+12. Ensemble model development.
+13. Model diversity analysis.
+14. Model evaluation.
+15. ROC and Precision-Recall analysis.
+16. Confusion matrix analysis.
+17. Error analysis.
+18. Feature importance.
+19. Model persistence.
+20. Pipeline reload verification.
+
+### Evaluation Metrics
+
+The project evaluates models using:
+
+- Accuracy
+- Precision
+- Recall
+- F1-score
+- ROC-AUC
+- PR-AUC
+- Confusion Matrix
+
+Actual evaluation values are generated by the notebook and stored in the `artifacts/` directory.
+
+No benchmark score is hardcoded in this README.
+
+---
+
+## 8. Project Structure
+
+```text
+CredGuard-AI/
+│
+├── backend/
+│   ├── app.py
+│   └── tests/
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   ├── App.tsx
+│   │   └── styles.css
+│   ├── package.json
+│   └── vite.config.ts
+│
+├── dataset/
+│   └── default_of_credit_card_clients.csv
+│
+├── models/
+│   └── model_pipeline.joblib
+│
+├── artifacts/
+│   ├── model_metadata.json
+│   ├── test_metrics.json
+│   ├── feature_importance.json
+│   ├── model_diagnostics.json
+│   ├── data_quality.json
+│   └── validation_comparison.json
+│
+├── notebooks/
+│   └── final_ml_project.ipynb
+│
+├── templates/
+│   └── batch_upload_template.csv
+│
+├── reports/
+│
+├── docs/
+│   └── images/
+│
+├── architecture.png
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
+
+Some generated artifacts and optional project files may differ depending on the executed notebook outputs.
+
+---
+
+## 9. Run Locally
+
+### Prerequisites
+
+- Python 3.12
+- Node.js and npm
+- Git
+- VS Code (recommended)
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/Lakshith-P/CredguardAI.git
+cd CredGuard-AI
+```
+
+### Step 2: Create Python environment
+
+Windows PowerShell:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
 ```
 
-If PowerShell blocks activation:
+If PowerShell blocks environment activation:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-## 2. Train and evaluate the ML workflow
+Install backend dependencies:
 
 ```powershell
-jupyter lab
+python -m pip install --upgrade pip
+pip install -r requirements.txt
 ```
 
-Open `notebooks/final_ml_project.ipynb`, choose the `.venv` kernel and select **Run All**. The notebook has all 33 required CA4 sections and implements:
-
-- stratified 60/20/20 train/validation/test partitioning with fixed random state;
-- train-fold-only preprocessing and ANOVA F-score feature selection;
-- DummyClassifier baseline;
-- Logistic Regression, Decision Tree, Random Forest, linear SVM, KNN, AdaBoost and Gradient Boosting;
-- 5-fold Stratified CV and RandomizedSearchCV;
-- Random Forest, Extra Trees, AdaBoost, Gradient Boosting, Soft Voting and Stacking;
-- model error correlation and disagreement analysis;
-- permutation importance, validation/test false-positive and false-negative analysis;
-- held-out test metrics, confusion matrix, ROC/PR, Brier/calibration diagnostic and exploratory subgroup metrics;
-- complete pipeline export and reload verification.
-
-The test set is not used for model selection or tuning. The final test evaluation is performed after model selection. Run all cells top-to-bottom and do not copy unexecuted example values into the report.
-
-Expected outputs:
-
-```text
-models/model_pipeline.joblib
-artifacts/model_metadata.json
-artifacts/data_quality.json
-artifacts/test_metrics.json
-artifacts/feature_importance.json
-artifacts/model_diagnostics.json
-artifacts/subgroup_review.json
-artifacts/validation_comparison.json
-artifacts/cross_validation_results.json
-artifacts/ensemble_comparison.json
-artifacts/tuning_results.json
-artifacts/candidate_review.json
-```
-
-## 3. Start the backend
-
-Open a new terminal at the project root:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-cd backend
-python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
-```
-
-Check:
-- http://127.0.0.1:8000/health
-- http://127.0.0.1:8000/docs
-- http://127.0.0.1:8000/analytics
-
-If `/health` reports `model_loaded: false`, inspect `model_load_error`, verify the scikit-learn version is 1.6.1, and confirm the notebook created `models/model_pipeline.joblib`. Restart the API after generating notebook artifacts.
-
-## 4. Start the frontend
-
-Open another terminal at the project root:
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Open http://localhost:5173. The frontend defaults to `http://127.0.0.1:8000`; set `VITE_API_URL` in `frontend/.env` if the API runs elsewhere.
-
-## 5. API endpoints
-
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/health` | Dataset/model readiness and model-load error |
-| GET | `/metadata` | Model and dataset metadata |
-| GET | `/analytics` | Portfolio/cohort/repayment analytics |
-| GET | `/analytics/quality` | Notebook-generated data-quality evidence |
-| GET | `/model/performance` | Untouched test-set metrics |
-| GET | `/model/comparison` | Validation, CV, ensemble and tuning results |
-| GET | `/model/diagnostics` | ROC/PR, confusion matrix, calibration and subgroup diagnostics |
-| GET | `/model/importance` | Permutation feature importance |
-| POST | `/predict` | Individual prediction and probability |
-| POST | `/predict/batch` | Batch prediction, max 500 rows |
-| POST | `/explain` | One-feature-at-a-time median-replacement sensitivity probes |
-| GET | `/assessments` | Local SQLite audit queue |
-| GET | `/assessments/export` | Download assessment audit CSV |
-| PATCH | `/assessments/{id}/review?status=Reviewed` | Update human review status |
-| GET | `/governance` | Data vintage, intended-use limits and safeguards |
-
-## 6. Batch CSV
-
-The file `templates/batch_upload_template.csv` contains the exact 23 input columns. Do not include names, phone numbers, account numbers or other personal identifiers. Batch scoring is capped at 500 rows per request.
-
-## 7. Tests and production build
+### Step 3: Start the backend
 
 From the project root:
 
 ```powershell
-pytest backend/tests -q
+python -m uvicorn backend.app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-Frontend production build:
+Backend:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### Step 4: Start the frontend
+
+Open a second terminal:
 
 ```powershell
 cd frontend
-npm run build
+npm install
 ```
 
-## 8. Docker Compose (optional)
+Create `frontend/.env`:
 
-Train the model first, then from project root:
+```env
+VITE_API_URL=http://127.0.0.1:8000
+```
+
+Start the frontend:
 
 ```powershell
-docker compose build
-docker compose up
+npm run dev
 ```
 
-- Frontend: http://localhost:8080
-- API: http://localhost:8000
-- Swagger: http://localhost:8000/docs
+Frontend:
 
-See `DEPLOYMENT.md` for container and optional cloud deployment guidance.
+```text
+http://localhost:5173
+```
 
-## 9. CA4 deliverables
+---
 
-- Notebook: `notebooks/final_ml_project.ipynb`
-- Model artifact: `models/model_pipeline.joblib` (generated after Run All)
-- Backend: `backend/app.py`
-- Frontend: `frontend/src/`
-- Architecture: `architecture.png`
-- Requirements map: `CA4_TRACEABILITY_MATRIX.md`
-- Report templates: `reports/CA4_PROJECT_REPORT_TEMPLATE.md` and `.docx`
-- Viva guide: `VIVA_PREPARATION.md`
-- Setup/deployment: this README, `DEPLOYMENT.md`, `requirements.txt`
+## 10. API Endpoints
 
-## 10. Honest completion status
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/health` | Model and dataset readiness |
+| GET | `/metadata` | Model metadata |
+| GET | `/analytics` | Portfolio analytics |
+| GET | `/analytics/quality` | Data quality |
+| GET | `/model/performance` | Evaluation metrics |
+| GET | `/model/comparison` | Model comparisons |
+| GET | `/model/diagnostics` | Model diagnostics |
+| GET | `/model/importance` | Feature importance |
+| POST | `/predict` | Individual prediction |
+| POST | `/predict/batch` | Batch predictions |
+| POST | `/explain` | Sensitivity-based explanation |
+| GET | `/assessments` | Saved assessment records |
+| GET | `/assessments/{id}` | Customer assessment details |
+| PATCH | `/assessments/{id}/notes` | Save reviewer notes |
+| PATCH | `/assessments/{id}/review` | Update review status |
+| GET | `/assessments/export` | Export assessment history |
+| GET | `/governance` | Responsible-use information |
 
-Source code, notebook structure, API routes, React pages, traceability, documentation and API contract tests are included. Runtime-dependent deliverables still require your local execution: run all notebook cells, generate artifacts, verify model reload, start the API, run the frontend, complete `npm run build`, perform one end-to-end prediction, capture your own screenshots and fill the report with measured outputs. Cloud deployment is optional and is not claimed as already completed.
+---
 
-## Responsible use
+## 11. Deployment
 
-This project is for coursework and demonstration only. No current Indian credit bureau, KYC, banking or regulatory source is integrated. There is no formal fairness certification, external validation, probability calibration certification, production authentication or drift monitoring. Subgroup metrics are exploratory diagnostics, not a fairness audit. Human review is mandatory; do not use outputs to make decisions affecting real people.
+### Frontend – Vercel
 
-## Customer profile and review workflow (enhanced build)
+The React frontend is deployed on Vercel.
 
-- **Assess Customer:** Look up an existing customer using the assessment reference ID. The profile shows the saved input attributes, estimated default probability, six-period bill/payment history, repayment status codes and a sensitivity view. The 23-field manual form remains available as an optional fallback.
-- **Batch Studio:** Each uploaded row is saved as an assessment record and receives a unique assessment ID. Results are grouped by High / Watch / Lower risk and can be opened as individual customer profiles.
-- **Review Queue:** Filter the audit list by review status or customer ID, update review status, and open any record to inspect its profile.
-- **Important data boundary:** Bill minus payment is shown as a simple historical difference, not a verified outstanding balance. No live bank, bureau, KYC or payment account is connected.
+Configure:
 
-## Vercel + backend deployment
+| Setting | Value |
+|---|---|
+| Framework | Vite |
+| Root Directory | `frontend` |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
 
-Vercel hosts the React frontend only. It does not automatically host this FastAPI service, the trained `.joblib` model, or the audit database. Deploy the backend separately (for example, as a Render Web Service), place the trained model and dataset where the backend can read them, and configure the backend's allowed CORS origins for the Vercel domain. In Vercel set `VITE_API_URL` to the deployed backend base URL, then redeploy the frontend. The current SQLite audit store is local-file persistence; for durable multi-instance production use, move audit storage to a managed database and add authentication and access control before using real customer information.
+Environment variable:
 
-## Enhanced build verification
+```env
+VITE_API_URL=https://credguard-ai-backend.onrender.com
+```
 
-The enhanced backend was syntax-checked, its existing backend test suite passed (4 tests), the submission verifier passed (14/14 checks), and a direct API-function smoke test confirmed that batch rows are persisted and can be retrieved by their generated assessment IDs. The frontend production build was not run in this environment because dependency installation did not complete; run `npm install` followed by `npm run build` in `frontend/` before deployment.
+### Backend – Render
 
-## Customer workflow refinements in this build
+The FastAPI backend is deployed on Render.
 
-- Customer profile now includes six-period bill totals, payment totals, delayed-period count, a bill-to-payment coverage indicator, bill/payment charts, repayment ledger, sensitivity probes, and saved reviewer notes.
-- Batch output is ordered by risk severity (High, Watch, Lower) and then probability within each band. Risk tabs remain available, and every persisted assessment row opens its own profile.
-- Overview chart cards expose drill-down tables for repayment outcomes, age cohorts, repayment periods and credit-limit segments.
-- Review notes use the existing `/assessments/{id}/notes` API and are stored with the local audit record.
-- Sidebar environment wording describes the configured runtime/API rather than claiming data is permanently local. When deployed, the frontend talks to the backend URL configured through `VITE_API_URL`.
+Start command:
 
-## Verification for this revision
+```bash
+uvicorn backend.app:app --host 0.0.0.0 --port $PORT
+```
 
-- Backend API contract tests: 4 passed.
-- Static CA4 submission verifier: 14/14 passed; notebook code cells parse.
-- Frontend production build: not verified here. `npm install` did not complete within the available execution window, so run `npm install` and `npm run build` from `frontend/` before deployment. Do not treat this package as a production-certified credit system.
+The backend must have access to:
+
+- `models/model_pipeline.joblib`
+- `dataset/default_of_credit_card_clients.csv`
+- Required files in `artifacts/`
+
+Configure CORS to allow the deployed Vercel frontend domain.
+
+### Deployment Health Check
+
+```text
+https://credguard-ai-backend.onrender.com/health
+```
+
+Expected healthy response includes:
+
+```json
+{
+  "status": "ok",
+  "model_loaded": true,
+  "dataset_loaded": true,
+  "dataset_rows": 30000,
+  "model_load_error": null
+}
+```
+
+---
+
+## 12. Responsible Use and Limitations
+
+**CredGuard AI is an academic and demonstration prototype. It is not a production credit-scoring or lending system.**
+
+Important limitations:
+
+- The dataset represents Taiwanese credit-card clients from 2005.
+- It is not representative of current Indian borrowers.
+- No live bank, credit bureau, KYC, or regulatory integration is provided.
+- Model probability is an estimate, not certainty.
+- Sensitivity probes are not causal explanations or SHAP values.
+- Subgroup metrics are exploratory diagnostics, not a formal fairness certification.
+- Human review is required.
+- The application must not be used for automated credit approval, rejection, pricing, or real lending decisions.
+
+Do not upload real personal or financial customer information to this academic demonstration.
+
+---
+
+## 13. Future Improvements
+
+- Persistent managed database for deployed audit records.
+- User authentication and role-based access control.
+- Improved model monitoring and drift detection.
+- Formal probability calibration.
+- Fairness evaluation and independent validation.
+- Automated deployment testing.
+- Expanded explainability and model documentation.
+
+---
+
+## 14. Author and Repository
+
+**Project:** CredGuard AI – Explainable ML-Based Credit Default Risk Prediction and Review System
+
+**Repository:** [Lakshith-P/CredguardAI](https://github.com/Lakshith-P/CredguardAI)
+
+**Live Application:** [CredGuard AI](https://credguard-ai-sigma.vercel.app/)
+
+**Backend:** [FastAPI on Render](https://credguard-ai-backend.onrender.com/)
+
+---
+
+<p align="center">
+  <strong>CredGuard AI</strong><br/>
+  <em>Making Machine Learning Risk Insights More Transparent and Reviewable.</em>
+</p>
