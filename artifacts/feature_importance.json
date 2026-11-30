@@ -1,0 +1,142 @@
+[
+  {
+    "feature": "PAY_0",
+    "importance_mean": 0.08693167994328055,
+    "importance_std": 0.008198134067716335
+  },
+  {
+    "feature": "DELAY_MONTHS_COUNT",
+    "importance_mean": 0.04230269975707397,
+    "importance_std": 0.01130948494406989
+  },
+  {
+    "feature": "PAY_2",
+    "importance_mean": 0.028397712802139853,
+    "importance_std": 0.006392115980351271
+  },
+  {
+    "feature": "MAX_REPAYMENT_DELAY_CODE",
+    "importance_mean": 0.027606823060243934,
+    "importance_std": 0.011347307416138866
+  },
+  {
+    "feature": "LIMIT_BAL",
+    "importance_mean": 0.021489214636826338,
+    "importance_std": 0.003963661650795953
+  },
+  {
+    "feature": "TOTAL_PAYMENT_AMT_6M",
+    "importance_mean": 0.019942924833872853,
+    "importance_std": 0.0024709111760905715
+  },
+  {
+    "feature": "PAY_3",
+    "importance_mean": 0.019456893956122313,
+    "importance_std": 0.006181504538954947
+  },
+  {
+    "feature": "AVG_PAYMENT_AMT_6M",
+    "importance_mean": 0.0188853778106296,
+    "importance_std": 0.003175624497839408
+  },
+  {
+    "feature": "PAY_AMT2",
+    "importance_mean": 0.016733791304024394,
+    "importance_std": 0.0020579582693216344
+  },
+  {
+    "feature": "PAY_AMT1",
+    "importance_mean": 0.01516415775195965,
+    "importance_std": 0.0010386500155541156
+  },
+  {
+    "feature": "PAY_5",
+    "importance_mean": 0.013303614255694951,
+    "importance_std": 0.005721800022986605
+  },
+  {
+    "feature": "PAY_4",
+    "importance_mean": 0.010399258266758494,
+    "importance_std": 0.004214022278636213
+  },
+  {
+    "feature": "PAY_6",
+    "importance_mean": 0.00964152484503713,
+    "importance_std": 0.004004468730304489
+  },
+  {
+    "feature": "SEX",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "EDUCATION",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "MARRIAGE",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "AGE",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "BILL_AMT1",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "BILL_AMT2",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "BILL_AMT3",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "BILL_AMT4",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "BILL_AMT5",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "BILL_AMT6",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "PAY_AMT3",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "PAY_AMT4",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "PAY_AMT5",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "PAY_AMT6",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  },
+  {
+    "feature": "AVG_BILL_AMT_6M",
+    "importance_mean": 0.0,
+    "importance_std": 0.0
+  }
+]
