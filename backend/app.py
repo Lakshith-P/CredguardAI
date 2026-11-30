@@ -21,9 +21,29 @@ DATA_PATH = ROOT / "dataset" / "default_of_credit_card_clients.csv"
 DB_PATH = ROOT / "artifacts" / "credguard_audit.sqlite3"
 app = FastAPI(title="CredGuard AI — Risk Intelligence API", version="3.0.0",
               description="Local-first academic decision-support prototype. Not for lending decisions.")
-allowed_origins = [x.strip() for x in os.getenv("CREDGUARD_ALLOWED_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if x.strip()]
-app.add_middleware(CORSMiddleware, allow_origins=allowed_origins,
-                   allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+
+allowed_origins = [
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "https://credguard-ai-sigma.vercel.app",
+]
+
+# Allow additional explicitly configured origins through Render environment variables.
+extra_origins = os.getenv("CREDGUARD_ALLOWED_ORIGINS", "")
+allowed_origins.extend(
+    origin.strip().rstrip("/")
+    for origin in extra_origins.split(",")
+    if origin.strip()
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=list(set(allowed_origins)),
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 model = None
 metadata: dict = {}
 metrics: dict = {}
